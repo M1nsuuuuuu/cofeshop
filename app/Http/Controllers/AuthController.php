@@ -18,27 +18,29 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+       // 1. Валидация входящих данных
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        // Check if it's an admin login
-        $admin = Administrator::where('email', $request->email)->first();
-        if ($admin && Hash::check($request->password, $admin->password)) {
-            Auth::guard('admin')->login($admin);
-            return redirect()->route('admin.products');
-        }
+    // 2. Попытка входа для Администратора
+    $admin = Administrator::where('email', $request->email)->first();
+    if ($admin && Hash::check($request->password, $admin->password)) {
+        Auth::guard('admin')->login($admin);
+        return redirect()->route('admin.products');
+    }
 
-        // Regular user login
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->intended('/');
-        }
+    // 3. Попытка входа для обычного Пользователя
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+        return redirect()->intended('/');
+    }
 
-        return back()->withErrors([
-            'email' => 'Неверные учетные данные.',
-        ]);
+    // 4. Если аутентификация не удалась
+    return back()->withErrors([
+        'email' => 'Неверные учетные данные.',
+    ]);
     }
 
     public function showRegister()

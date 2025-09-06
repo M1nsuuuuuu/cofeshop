@@ -8,9 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    /**
-     * Toggle favorite status for a drink
-     */
+    
     public function toggle(Request $request, $drinkId)
     {
         $user = Auth::user();
@@ -31,9 +29,7 @@ class FavoriteController extends Controller
         }
     }
     
-    /**
-     * Remove a drink from favorites
-     */
+  
     public function remove(Request $request, $drinkId)
     {
         $user = Auth::user();

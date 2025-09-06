@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
         });
     }
-    
+        
     // Table Row Click
     const tableRows = document.querySelectorAll('.table-row');
     tableRows.forEach(row => {

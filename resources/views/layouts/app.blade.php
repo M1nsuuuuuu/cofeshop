@@ -109,7 +109,7 @@
                     <img src="{{ asset('images/logo.png') }}" alt="Логотип">
                 </div>
                 <div class="footer-info">
-                    <p>Сеть кофеен All Rights Reserved. © 2024-2025</p>
+                    <p>All Rights Reserved. © 2024-2025</p>
                 </div>
             </div>
         </div>

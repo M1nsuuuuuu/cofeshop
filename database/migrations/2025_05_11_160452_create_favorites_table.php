@@ -14,7 +14,6 @@ return new class extends Migration
             $table->foreignId('drink_id')->constrained()->onDelete('cascade');
             $table->timestamps();
             
-            // Ensure a user can only favorite a drink once
             $table->unique(['user_id', 'drink_id']);
         });
     }

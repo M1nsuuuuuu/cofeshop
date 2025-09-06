@@ -13,8 +13,8 @@ return new class extends Migration
             $table->string('name');
             $table->text('description');
             $table->string('image');
-            $table->json('prices'); // Store prices for different volumes as JSON
-            $table->json('volumes'); // Store available volumes as JSON
+            $table->json('prices'); 
+            $table->json('volumes'); 
             $table->boolean('is_hit')->default(false);
             $table->boolean('is_new')->default(false);
             $table->boolean('is_discount')->default(false);

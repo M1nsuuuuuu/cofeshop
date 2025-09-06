@@ -13,13 +13,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        // Create Administrator
+        //Admin
         Administrator::create([
             'email' => 'cofeshop2505525@mail.com',
             'password' => Hash::make('qqwerty7890'),
         ]);
 
-        // Create Users
+        // User
         $user1 = User::create([
             'name' => 'Александр',
             'phone' => '+79001234567',
@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('8235918KSJH'),
         ]);
 
-        // Create Drinks
+        //Drinks
         $drink1 = Drink::create([
             'name' => 'Флэт Уайт',
             'description' => 'Кофейный напиток на основе двойного эспрессо с добавлением взбитого молока',
@@ -85,7 +85,7 @@ class DatabaseSeeder extends Seeder
             'volumes' => ['0.3 л', '0.4 л', '0.5 л'],
         ]);
 
-        // Add favorites
+        //favorites
         Favorite::create([
             'user_id' => $user1->id,
             'drink_id' => $drink2->id,

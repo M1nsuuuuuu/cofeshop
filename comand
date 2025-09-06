@@ -6,7 +6,10 @@ composer install
 22057_coffe - название бд
 22057 - логи
 vnpcjt - пароль
+
 php artisan migrate:fresh
 php artisan db:seed
+
 php artisan key:generate
+
 php artisan serve

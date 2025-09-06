@@ -9,12 +9,6 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
-    // Удаляем конструктор с middleware
-    // public function __construct()
-    // {
-    //     $this->middleware('auth:admin');
-    // }
-
     public function products()
     {
         $drinks = Drink::all();
